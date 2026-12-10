@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garden Renovation Showcase — Before &amp; After</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-warm: #EFEAE0;
+      --ink: #1B2620;
+      --ink-muted: #55615A;
+      --accent: #B3543A;
+      --accent-soft: #F3E4DE;
+      --forest: #2E523B;
+      --forest-deep: #18291F;
+      --forest-soft: #E3ECE6;
+      --border: rgba(27, 38, 32, 0.11);
+      --shadow-sm: 0 4px 16px rgba(24, 41, 31, 0.06);
+      --shadow-md: 0 14px 40px rgba(24, 41, 31, 0.10);
+      --shadow-lg: 0 24px 64px rgba(24, 41, 31, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(246, 243, 236, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--forest) 0%, var(--accent) 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: var(--forest-deep);
+      color: #fff !important;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 1rem 0 1.1rem;
+      color: var(--forest-deep);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.75rem;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--forest-deep);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-warm);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Interactive Before/After Slider Component */
+    .ba-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .ba-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #1a211d;
+      user-select: none;
+      touch-action: pan-y;
+      --pos: 52%;
+    }
+
+    .ba-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .ba-before-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+      pointer-events: none;
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--forest-deep);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid rgba(27, 38, 32, 0.08);
+    }
+
+    .ba-badge {
+      position: absolute;
+      top: 0.9rem;
+      z-index: 3;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .ba-badge-before {
+      left: 0.9rem;
+      background: rgba(27, 38, 32, 0.76);
+      color: #fff;
+    }
+
+    .ba-badge-after {
+      right: 0.9rem;
+      background: rgba(46, 82, 59, 0.88);
+      color: #fff;
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+    }
+
+    .ba-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 0.4rem 0.2rem;
+    }
+
+    .ba-caption {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .ba-caption strong {
+      color: var(--ink);
+    }
+
+    .preset-pills {
+      display: inline-flex;
+      gap: 0.35rem;
+      background: var(--surface-warm);
+      padding: 0.25rem;
+      border-radius: 999px;
+    }
+
+    .preset-pill {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-pill:hover,
+    .preset-pill.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Section Shared */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-warm {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--forest-deep);
+    }
+
+    .section-sub {
+      max-width: 54ch;
+      color: var(--ink-muted);
+      margin: 0.6rem 0 0;
+      font-size: 0.98rem;
+    }
+
+    /* Comparison Gallery Controls */
+    .mode-switch {
+      display: inline-flex;
+      padding: 0.3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .mode-btn.active {
+      background: var(--forest-deep);
+      color: #fff;
+    }
+
+    .pair-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pair-tab {
+      text-align: left;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .pair-tab:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pair-tab.active {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(46, 82, 59, 0.16), var(--shadow-sm);
+    }
+
+    .pair-tab-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .pair-tab-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-top: 0.2rem;
+    }
+
+    .pair-tab-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .side-by-side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .sbs-panel {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #1a211d;
+    }
+
+    .sbs-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Same-Spot Evolution Scrubber */
+    .evolution-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .evolution-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .evolution-stage {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #1a211d;
+    }
+
+    .evolution-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.22s ease;
+    }
+
+    .evolution-date-pill {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(24, 41, 31, 0.86);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .evolution-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .evo-step-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      text-align: left;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .evo-step-btn:hover {
+      background: var(--surface-warm);
+    }
+
+    .evo-step-btn.active {
+      background: var(--forest-soft);
+      border-color: var(--forest);
+    }
+
+    .evo-dot {
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 0.42rem;
+      background: var(--ink-muted);
+    }
+
+    .evo-step-btn.active .evo-dot {
+      background: var(--forest);
+      box-shadow: 0 0 0 4px rgba(46, 82, 59, 0.2);
+    }
+
+    .evo-date {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .evo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .evo-desc {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    .evo-scrubber-bar {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .evo-scrubber-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .play-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .play-btn:hover {
+      background: var(--surface-warm);
+    }
+
+    /* Chronological Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding-left: 2.25rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      left: 0.65rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--forest));
+      opacity: 0.35;
+    }
+
+    .timeline-phase {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -2.25rem;
+      top: 1.85rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 4px solid var(--forest);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+
+    .timeline-phase:first-child .timeline-marker {
+      border-color: var(--accent);
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .phase-phase5 .phase-tag {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .phase-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .phase-title {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      margin: 0.2rem 0 0.5rem;
+      color: var(--forest-deep);
+    }
+
+    .phase-copy {
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+      max-width: 72ch;
+      font-size: 0.96rem;
+    }
+
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .photo-tile {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #1a211d;
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+      group: true;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-tile-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 1.6rem 0.8rem 0.65rem;
+      background: linear-gradient(to top, rgba(16, 24, 19, 0.82), transparent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Highlights Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .highlight-body {
+      padding: 1.1rem 1.15rem 1.25rem;
+    }
+
+    .highlight-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin: 0 0 0.4rem;
+      color: var(--forest-deep);
+    }
+
+    .highlight-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Testimonial */
+    .testimonial-section {
+      background: var(--forest-deep);
+      color: #F6F3EC;
+      padding: 4.5rem 0;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 880px;
+      margin-inline: auto;
+    }
+
+    .stars {
+      color: #E8B86D;
+      font-size: 1.15rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+      line-height: 1.42;
+      font-weight: 400;
+      margin: 0 0 1.5rem;
+      color: #FFFFFF;
+      outline: none;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .quote-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .quote-author {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .quote-sub {
+      font-size: 0.86rem;
+      color: rgba(246, 243, 236, 0.72);
+    }
+
+    .quote-tools {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    [contenteditable="true"] {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.55rem;
+      box-shadow: 0 0 0 2px rgba(232, 184, 109, 0.55);
+    }
+
+    .edit-hint {
+      margin-top: 0.85rem;
+      font-size: 0.8rem;
+      color: #E8B86D;
+    }
+
+    footer {
+      background: #121F17;
+      color: rgba(246, 243, 236, 0.65);
+      padding: 1.5rem 0;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 21, 17, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .lightbox-inner img {
+      max-height: 80vh;
+      width: auto;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-caption {
+      color: #F6F3EC;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.3rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .evolution-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pair-tabs,
+      .highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .pair-tabs,
+      .highlights-grid,
+      .side-by-side {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 1.6rem;
+      }
+
+      .timeline::before {
+        left: 0.45rem;
+      }
+
+      .timeline-marker {
+        left: -1.6rem;
+      }
+
+      .testimonial-card {
+        padding: 1.5rem;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .quote-tools,
+      .edit-hint,
+      .evo-scrubber-bar,
+      .preset-pills,
+      .mode-switch {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">G</span>
+        <span>Garden Renovation</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#before-after">Before &amp; After</a>
+        <a href="#evolution">Build Evolution</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#highlights">Features</a>
+        <a href="#testimonial" class="nav-cta">Testimonial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Sep 10 – Nov 8, 2026 &bull; Full Transformation</span>
+          <h1>From sloped lawn to <em>structured sanctuary</em>.</h1>
+          <p class="hero-lead">
+            Over eight weeks, an uneven grass slope between the conservatory and garage was reshaped with sweeping brick retaining walls, Indian sandstone patios, timber sleeper steps, and a bespoke live-edge garden bench.
+          </p>
+          <div class="hero-actions">
+            <a href="#before-after" class="btn btn-primary">Explore Before &amp; After</a>
+            <a href="#timeline" class="btn btn-secondary">Follow the Timeline</a>
+          </div>
+          <div class="stats-row">
+            <div>
+              <div class="stat-value">8 Weeks</div>
+              <div class="stat-label">Sep 10 to Nov 8, 2026</div>
+            </div>
+            <div>
+              <div class="stat-value">5 Phases</div>
+              <div class="stat-label">Groundworks to Planting</div>
+            </div>
+            <div>
+              <div class="stat-value">4 Zones</div>
+              <div class="stat-label">Patio, Turf, Steps &amp; Bench</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-card">
+          <div class="ba-slider" id="heroSlider" style="--pos: 52%;">
+            <img src="images/IMG_6127.jpg" alt="Finished garden renovation on Nov 3 with curved brick edging, sleeper steps, fresh turf, and garage bench" />
+            <div class="ba-before-wrap">
+              <img src="images/IMG_5731.jpg" alt="Original garden on Sep 10 showing uneven grass lawn and loose brick border along garage wall" />
+            </div>
+            <span class="ba-badge ba-badge-before">Before &bull; Sep 10</span>
+            <span class="ba-badge ba-badge-after">After &bull; Nov 3</span>
+            <div class="ba-divider" aria-hidden="true">
+              <div class="ba-handle">&harr;</div>
+            </div>
+            <input class="ba-range" type="range" min="0" max="100" value="52" aria-label="Compare before and after main garden view" />
+          </div>
+          <div class="ba-footer">
+            <div class="ba-caption">
+              <strong>Drag to compare:</strong> Main terrace looking toward the garage &amp; conservatory
+            </div>
+            <div class="preset-pills" data-target="heroSlider">
+              <button type="button" class="preset-pill" data-pos="100">Before</button>
+              <button type="button" class="preset-pill active" data-pos="50">50/50</button>
+              <button type="button" class="preset-pill" data-pos="0">After</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & After Comparison Gallery -->
+    <section id="before-after" class="section section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Interactive Comparison</div>
+            <h2 class="section-title">Before &amp; After Across Every Corner</h2>
+            <p class="section-sub">
+              Select any angle below to drag the divider across matching viewpoints, or switch to Side-by-Side mode to inspect every detail at once.
+            </p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Comparison display mode">
+            <button type="button" class="mode-btn active" data-mode="slider">Slider View</button>
+            <button type="button" class="mode-btn" data-mode="side">Side by Side</button>
+          </div>
+        </div>
+
+        <div class="pair-tabs" id="pairTabs">
+          <button type="button" class="pair-tab active" data-pair="0">
+            <div class="pair-tab-num">Angle 01</div>
+            <div class="pair-tab-title">Main Lawn &amp; Terrace</div>
+            <div class="pair-tab-sub">Curved brick edging &amp; sleeper steps</div>
+          </button>
+          <button type="button" class="pair-tab" data-pair="1">
+            <div class="pair-tab-num">Angle 02</div>
+            <div class="pair-tab-title">Conservatory Corridor</div>
+            <div class="pair-tab-sub">Retaining wall &amp; sloped walkway</div>
+          </button>
+          <button type="button" class="pair-tab" data-pair="2">
+            <div class="pair-tab-num">Angle 03</div>
+            <div class="pair-tab-title">Rear Circular Patio</div>
+            <div class="pair-tab-sub">Brick pallets to sandstone bistro</div>
+          </button>
+          <button type="button" class="pair-tab" data-pair="3">
+            <div class="pair-tab-num">Angle 04</div>
+            <div class="pair-tab-title">Garage Wall &amp; Bench</div>
+            <div class="pair-tab-sub">Loose pots to live-edge seating</div>
+          </button>
+        </div>
+
+        <div class="ba-card">
+          <div id="gallerySliderWrap">
+            <div class="ba-slider" id="gallerySlider" style="--pos: 50%;">
+              <img id="galleryAfterImg" src="images/IMG_6127.jpg" alt="After renovation view" />
+              <div class="ba-before-wrap">
+                <img id="galleryBeforeImg" src="images/IMG_5731.jpg" alt="Before renovation view" />
+              </div>
+              <span class="ba-badge ba-badge-before" id="galleryBeforeLabel">Before &bull; Sep 10</span>
+              <span class="ba-badge ba-badge-after" id="galleryAfterLabel">After &bull; Nov 3</span>
+              <div class="ba-divider" aria-hidden="true">
+                <div class="ba-handle">&harr;</div>
+              </div>
+              <input class="ba-range" id="galleryRange" type="range" min="0" max="100" value="50" aria-label="Before and after gallery comparison slider" />
+            </div>
+          </div>
+
+          <div id="gallerySideWrap" class="side-by-side hidden">
+            <div class="sbs-panel">
+              <img id="sbsBeforeImg" src="images/IMG_5731.jpg" alt="Before renovation view" />
+              <span class="ba-badge ba-badge-before" id="sbsBeforeLabel">Before &bull; Sep 10</span>
+            </div>
+            <div class="sbs-panel">
+              <img id="sbsAfterImg" src="images/IMG_6127.jpg" alt="After renovation view" />
+              <span class="ba-badge ba-badge-after" id="sbsAfterLabel">After &bull; Nov 3</span>
+            </div>
+          </div>
+
+          <div class="ba-footer">
+            <div class="ba-caption" id="galleryCaption">
+              <strong>Main Lawn &amp; Terrace:</strong> Loose single-brick edging and uneven grass replaced with sweeping curved brickwork, inset sleeper steps, and fresh turf.
+            </div>
+            <div class="preset-pills" id="galleryPresets" data-target="gallerySlider">
+              <button type="button" class="preset-pill" data-pos="100">Before</button>
+              <button type="button" class="preset-pill active" data-pos="50">50/50</button>
+              <button type="button" class="preset-pill" data-pos="0">After</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Same-Spot Evolution Scrubber -->
+    <section id="evolution" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Time-Lapse View</div>
+            <h2 class="section-title">One Vantage Point, Five Stages</h2>
+            <p class="section-sub">
+              Scrub through the same corridor view between the garage and conservatory to watch raw excavation turn into curved brickwork, sandstone paving, and fresh lawn.
+            </p>
+          </div>
+        </div>
+
+        <div class="evolution-wrap">
+          <div class="evolution-grid">
+            <div>
+              <div class="evolution-stage">
+                <img id="evoImg" src="images/IMG_5732.jpg" alt="Garden corridor stage on Sep 10" />
+                <span class="evolution-date-pill" id="evoDatePill">Sep 10, 2026 &mdash; Before</span>
+              </div>
+              <div class="evo-scrubber-bar">
+                <button type="button" class="play-btn" id="evoPlayBtn">&#9654; Auto-Play</button>
+                <input type="range" id="evoRange" min="0" max="4" step="1" value="0" aria-label="Scrub through renovation stages" />
+              </div>
+            </div>
+
+            <div class="evolution-steps" id="evoSteps">
+              <button type="button" class="evo-step-btn active" data-step="0">
+                <span class="evo-dot"></span>
+                <span>
+                  <span class="evo-date">Sep 10 &bull; Starting Point</span><br />
+                  <span class="evo-title">Plain Sloped Grass Corridor</span><br />
+                  <span class="evo-desc">Open lawn running straight into the conservatory wall with loose edging along the garage.</span>
+                </span>
+              </button>
+              <button type="button" class="evo-step-btn" data-step="1">
+                <span class="evo-dot"></span>
+                <span>
+                  <span class="evo-date">Sep 22 &bull; Excavation</span><br />
+                  <span class="evo-title">Trenches Cut &amp; Curves Marked</span><br />
+                  <span class="evo-desc">Turf stripped, foundation trenches dug along the garage, and the first brick curve laid out.</span>
+                </span>
+              </button>
+              <button type="button" class="evo-step-btn" data-step="2">
+                <span class="evo-dot"></span>
+                <span>
+                  <span class="evo-date">Sep 29 &bull; Retaining Brickwork</span><br />
+                  <span class="evo-title">Curved Conservatory Bed Built</span><br />
+                  <span class="evo-desc">Multi-course brick retaining wall completed and backfilled with rich dark topsoil.</span>
+                </span>
+              </button>
+              <button type="button" class="evo-step-btn" data-step="3">
+                <span class="evo-dot"></span>
+                <span>
+                  <span class="evo-date">Oct 8 &bull; Paving &amp; Steps</span><br />
+                  <span class="evo-title">Hardcore Sub-Base &amp; Sandstone</span><br />
+                  <span class="evo-desc">Side borders edged in brick while Indian sandstone paving slabs are bedded on mortar.</span>
+                </span>
+              </button>
+              <button type="button" class="evo-step-btn" data-step="4">
+                <span class="evo-dot"></span>
+                <span>
+                  <span class="evo-date">Nov 3 &bull; Completed</span><br />
+                  <span class="evo-title">Turf, Sleeper Steps &amp; Patio</span><br />
+                  <span class="evo-desc">Three timber sleeper steps, lush new turf, garage bench, and the rear circular patio finished.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chronological Timeline -->
+    <section id="timeline" class="section section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Project Diary</div>
+            <h2 class="section-title">Eight-Week Renovation Timeline</h2>
+            <p class="section-sub">
+              Click any photo to open it full-screen. Every phase captures the craft behind the finished garden.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <!-- Phase 1 -->
+          <article class="timeline-phase">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="phase-header">
+              <span class="phase-tag">Phase 1 &bull; Before</span>
+              <span class="phase-date">Sep 10, 2026</span>
+            </div>
+            <h3 class="phase-title">The Starting Canvas &amp; Materials Delivery</h3>
+            <p class="phase-copy">
+              Before excavation began, the garden had a steep grass slope up to the conservatory, a single loose row of bricks edging the garage border, and an underused rear corner where two wrapped pallets of new bricks were staged.
+            </p>
+            <div class="photo-strip">
+              <div class="photo-tile" data-full="images/IMG_5730.jpg" data-caption="Sep 10 — View toward the house and conservatory before work began">
+                <img src="images/IMG_5730.jpg" alt="Before view of house, conservatory, and lawn on Sep 10" loading="lazy" />
+                <div class="photo-tile-caption">Original lawn beside the conservatory</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_5731.jpg" data-caption="Sep 10 — Loose single-brick border and potted plants along the garage wall">
+                <img src="images/IMG_5731.jpg" alt="Original garage wall border with loose bricks" loading="lazy" />
+                <div class="photo-tile-caption">Loose brick edging along the garage</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_5740.jpg" data-caption="Sep 10 — Empty rear corner holding two wrapped pallets of bricks">
+                <img src="images/IMG_5740.jpg" alt="Rear garden corner with two brick pallets" loading="lazy" />
+                <div class="photo-tile-caption">Rear corner before the circular patio</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Phase 2 -->
+          <article class="timeline-phase">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="phase-header">
+              <span class="phase-tag">Phase 2 &bull; Groundworks</span>
+              <span class="phase-date">Sep 22 – Sep 25, 2026</span>
+            </div>
+            <h3 class="phase-title">Excavation, Trenches &amp; Site Supervision</h3>
+            <p class="phase-copy">
+              A Takeuchi mini-digger and tracked dumper cleared the turf and cut deep foundation trenches along the garage and conservatory. Initial curved brick courses were laid out across the bare soil while the resident tabby cat inspected the heavy machinery.
+            </p>
+            <div class="photo-strip">
+              <div class="photo-tile" data-full="images/IMG_5793.jpg" data-caption="Sep 22 — Deep trenches cut along the garage wall with the first curved brick footing beside the conservatory">
+                <img src="images/IMG_5793.jpg" alt="Excavated garden trenches and soil mounds on Sep 22" loading="lazy" />
+                <div class="photo-tile-caption">Foundation trenches &amp; initial curve</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_5802.jpg" data-caption="Sep 22 — Chief site supervisor inspecting work between the mini-digger and tracked dumper">
+                <img src="images/IMG_5802.jpg" alt="Fluffy tabby cat sitting next to mini-digger tracks" loading="lazy" />
+                <div class="photo-tile-caption">Site inspection next to the digger</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Phase 3 -->
+          <article class="timeline-phase">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="phase-header">
+              <span class="phase-tag">Phase 3 &bull; Brickwork</span>
+              <span class="phase-date">Sep 28 – Oct 1, 2026</span>
+            </div>
+            <h3 class="phase-title">Curved Retaining Walls &amp; Topsoil Beds</h3>
+            <p class="phase-copy">
+              Sweeping brick retaining walls rose along the conservatory, replacing the awkward grass bank with a structured raised bed filled with dark topsoil. Matching brick planter walls began taking shape along the garage.
+            </p>
+            <div class="photo-strip">
+              <div class="photo-tile" data-full="images/IMG_5851.jpg" data-caption="Sep 29 — Curved brick retaining wall completed beside the conservatory and filled with dark topsoil">
+                <img src="images/IMG_5851.jpg" alt="Curved brick retaining wall filled with topsoil" loading="lazy" />
+                <div class="photo-tile-caption">Conservatory retaining wall &amp; topsoil</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_5891.jpg" data-caption="Oct 6 — Sweeping brick edges framing both sides of the central lawn corridor">
+                <img src="images/IMG_5891.jpg" alt="Brick edging along both sides of garden corridor" loading="lazy" />
+                <div class="photo-tile-caption">Brick borders framing the corridor</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Phase 4 -->
+          <article class="timeline-phase">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="phase-header">
+              <span class="phase-tag">Phase 4 &bull; Hardscaping</span>
+              <span class="phase-date">Oct 2 – Oct 24, 2026</span>
+            </div>
+            <h3 class="phase-title">Circular Patio Ring &amp; Indian Sandstone Paving</h3>
+            <p class="phase-copy">
+              With hardcore compacted and the cement mixer humming, a soldier-course curved brick ring defined the rear entertaining zone. Multi-toned buff and grey Indian sandstone slabs were hand-laid and jointed across both patio areas.
+            </p>
+            <div class="photo-strip">
+              <div class="photo-tile" data-full="images/IMG_5887.jpg" data-caption="Oct 5 — Curved brick ring enclosing compacted sub-base with cement mixer at the rear wall">
+                <img src="images/IMG_5887.jpg" alt="Circular brick patio ring under construction with cement mixer" loading="lazy" />
+                <div class="photo-tile-caption">Circular brick ring &amp; sub-base</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_5892.jpg" data-caption="Oct 6 — Multi-toned Indian sandstone paving slabs laid in a random courtyard pattern">
+                <img src="images/IMG_5892.jpg" alt="Indian sandstone slabs laid inside rear patio" loading="lazy" />
+                <div class="photo-tile-caption">Indian sandstone paving pattern</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_5902.jpg" data-caption="Oct 8 — Jointing compound and primers staged beside the conservatory planting bed">
+                <img src="images/IMG_5902.jpg" alt="Paving jointing materials staged on topsoil bed" loading="lazy" />
+                <div class="photo-tile-caption">Jointing &amp; finishing materials</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Phase 5 -->
+          <article class="timeline-phase phase-phase5">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="phase-header">
+              <span class="phase-tag">Phase 5 &bull; Completed</span>
+              <span class="phase-date">Oct 29 – Nov 8, 2026</span>
+            </div>
+            <h3 class="phase-title">Fresh Turf, Timber Sleepers, Slate &amp; Built-In Seating</h3>
+            <p class="phase-copy">
+              The final week brought everything together: dark timber sleeper steps bridging the terrace slope, fresh green turf rolled cleanly to the brick curves, grey-blue slate chippings around the rear bistro patio, new shrubs and ornamental trees, and a custom live-edge timber bench along the garage wall.
+            </p>
+            <div class="photo-strip">
+              <div class="photo-tile" data-full="images/IMG_6126.jpg" data-caption="Nov 3 — Three dark timber sleeper steps integrated cleanly into the sloped lawn and brick border">
+                <img src="images/IMG_6126.jpg" alt="Timber sleeper steps and fresh green turf" loading="lazy" />
+                <div class="photo-tile-caption">Timber sleeper lawn steps</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_6125.jpg" data-caption="Nov 3 — Built-in brick planter bench with live-edge timber seat and Tree of Life wall art">
+                <img src="images/IMG_6125.jpg" alt="Brick planter bench with timber seat and Tree of Life plaque" loading="lazy" />
+                <div class="photo-tile-caption">Bespoke brick &amp; live-edge bench</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_6122.jpg" data-caption="Nov 3 — Completed circular Indian sandstone patio bordered with slate chippings and bistro seating">
+                <img src="images/IMG_6122.jpg" alt="Completed circular sandstone patio with slate and bistro set" loading="lazy" />
+                <div class="photo-tile-caption">Circular sandstone &amp; slate patio</div>
+              </div>
+              <div class="photo-tile" data-full="images/IMG_6117_1.jpg" data-caption="Nov 3 — Reverse view from the circular patio looking back along the new lawn toward the house">
+                <img src="images/IMG_6117_1.jpg" alt="Finished garden looking back toward conservatory and garage bench" loading="lazy" />
+                <div class="photo-tile-caption">Reverse view from rear patio</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship Highlights -->
+    <section id="highlights" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Craftsmanship Details</div>
+            <h2 class="section-title">Designed for Daily Living</h2>
+            <p class="section-sub">
+              Every material complements the red-brick architecture of the house and garage while solving the original garden's slope and drainage.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <img src="images/IMG_6128.jpg" alt="Curved brick retaining wall beside conservatory" loading="lazy" />
+            <div class="highlight-body">
+              <h3>Curved Brick Retaining Walls</h3>
+              <p>Smooth soldier-capped curves follow the line of the conservatory, turning an awkward steep bank into a raised planting bed.</p>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <img src="images/IMG_6122.jpg" alt="Circular sandstone patio and slate chippings" loading="lazy" />
+            <div class="highlight-body">
+              <h3>Sandstone &amp; Slate Bistro Zone</h3>
+              <p>Multi-toned Indian sandstone slabs paired with crisp grey slate chippings create a bright, low-maintenance seating nook.</p>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <img src="images/IMG_6126.jpg" alt="Timber sleeper steps in turf" loading="lazy" />
+            <div class="highlight-body">
+              <h3>Timber Sleeper Lawn Steps</h3>
+              <p>Three wide sleeper risers gently bridge the change in level between the upper conservatory terrace and main lawn.</p>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <img src="images/IMG_6125.jpg" alt="Custom brick bench with live-edge timber slab" loading="lazy" />
+            <div class="highlight-body">
+              <h3>Built-In Planter Bench</h3>
+              <p>A brick-built garden bench topped with a characterful live-edge timber slab anchors the garage wall beneath the Tree of Life plaque.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section id="testimonial" class="testimonial-section">
+      <div class="container">
+        <div class="testimonial-card">
+          <div class="stars" aria-label="Five out of five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="quote-text" id="quoteText">
+            &ldquo;Seeing the garden transform over eight weeks from a plain sloped lawn into a space with real flow, craftsmanship, and character has completely changed how we use our home. Every curve of the brickwork, the sleeper steps, the circular patio, and the built-in garage bench feels thoughtfully made.&rdquo;
+          </blockquote>
+          <div class="quote-meta">
+            <div>
+              <div class="quote-author" id="quoteAuthor">Homeowner Testimonial</div>
+              <div class="quote-sub" id="quoteSub">Full Garden Renovation &bull; Completed November 2026</div>
+            </div>
+            <div class="quote-tools">
+              <button type="button" class="ghost-btn" id="editQuoteBtn">Customize Text</button>
+              <button type="button" class="ghost-btn" onclick="window.print()">Print / Save PDF</button>
+            </div>
+          </div>
+          <p class="edit-hint hidden" id="editHint">
+            Editing mode enabled &mdash; click the quote, title, or subtitle above to personalize it (saved automatically in this browser).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Garden Renovation Showcase &bull; Sep 10 – Nov 8, 2026
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo preview">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Before/After Slider Logic
+      function setSliderPosition(sliderEl, value) {
+        const clamped = Math.max(0, Math.min(100, Number(value)));
+        sliderEl.style.setProperty('--pos', clamped + '%');
+        const range = sliderEl.querySelector('.ba-range');
+        if (range) range.value = clamped;
+
+        const pillsWrap = document.querySelector('.preset-pills[data-target="' + sliderEl.id + '"]');
+        if (pillsWrap) {
+          pillsWrap.querySelectorAll('.preset-pill').forEach((btn) => {
+            const targetPos = Number(btn.dataset.pos);
+            btn.classList.toggle('active', Math.abs(targetPos - clamped) <= 3);
+          });
+        }
+      }
+
+      document.querySelectorAll('.ba-slider').forEach((slider) => {
+        const range = slider.querySelector('.ba-range');
+        if (!range) return;
+        range.addEventListener('input', (e) => {
+          setSliderPosition(slider, e.target.value);
+        });
+      });
+
+      document.querySelectorAll('.preset-pills').forEach((group) => {
+        const targetId = group.dataset.target;
+        const slider = document.getElementById(targetId);
+        if (!slider) return;
+        group.querySelectorAll('.preset-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setSliderPosition(slider, btn.dataset.pos);
+          });
+        });
+      });
+
+      // 2. Before & After Comparison Pairs
+      const pairs = [
+        {
+          before: 'images/IMG_5731.jpg',
+          after: 'images/IMG_6127.jpg',
+          beforeLabel: 'Before • Sep 10',
+          afterLabel: 'After • Nov 3',
+          caption: '<strong>Main Lawn &amp; Terrace:</strong> Loose single-brick edging and uneven grass replaced with sweeping curved brickwork, inset sleeper steps, and fresh turf.'
+        },
+        {
+          before: 'images/IMG_5732.jpg',
+          after: 'images/IMG_6128.jpg',
+          beforeLabel: 'Before • Sep 10',
+          afterLabel: 'After • Nov 3',
+          caption: '<strong>Conservatory Corridor:</strong> Plain sloped grass beside the conservatory transformed into a tiered brick retaining bed, three sleeper steps, and a clear path to the rear patio.'
+        },
+        {
+          before: 'images/IMG_5740.jpg',
+          after: 'images/IMG_6122.jpg',
+          beforeLabel: 'Before • Sep 10',
+          afterLabel: 'After • Nov 3',
+          caption: '<strong>Rear Circular Patio:</strong> An empty corner storing brick pallets became a circular Indian sandstone patio edged with brick and slate chippings.'
+        },
+        {
+          before: 'images/IMG_5731.jpg',
+          after: 'images/IMG_6125.jpg',
+          beforeLabel: 'Before • Sep 10',
+          afterLabel: 'After • Nov 3',
+          caption: '<strong>Garage Wall &amp; Bench:</strong> Potted plants along loose bricks evolved into a double-skinned brick planter bench with a live-edge timber slab and Tree of Life plaque.'
+        }
+      ];
+
+      const gallerySlider = document.getElementById('gallerySlider');
+      const galleryBeforeImg = document.getElementById('galleryBeforeImg');
+      const galleryAfterImg = document.getElementById('galleryAfterImg');
+      const galleryBeforeLabel = document.getElementById('galleryBeforeLabel');
+      const galleryAfterLabel = document.getElementById('galleryAfterLabel');
+      const sbsBeforeImg = document.getElementById('sbsBeforeImg');
+      const sbsAfterImg = document.getElementById('sbsAfterImg');
+      const sbsBeforeLabel = document.getElementById('sbsBeforeLabel');
+      const sbsAfterLabel = document.getElementById('sbsAfterLabel');
+      const galleryCaption = document.getElementById('galleryCaption');
+
+      document.querySelectorAll('#pairTabs .pair-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#pairTabs .pair-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const p = pairs[Number(tab.dataset.pair)];
+          galleryBeforeImg.src = p.before;
+          galleryAfterImg.src = p.after;
+          galleryBeforeLabel.textContent = p.beforeLabel;
+          galleryAfterLabel.textContent = p.afterLabel;
+          sbsBeforeImg.src = p.before;
+          sbsAfterImg.src = p.after;
+          sbsBeforeLabel.textContent = p.beforeLabel;
+          sbsAfterLabel.textContent = p.afterLabel;
+          galleryCaption.innerHTML = p.caption;
+          setSliderPosition(gallerySlider, 50);
+        });
+      });
+
+      const sliderWrap = document.getElementById('gallerySliderWrap');
+      const sideWrap = document.getElementById('gallerySideWrap');
+      const galleryPresets = document.getElementById('galleryPresets');
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const isSide = btn.dataset.mode === 'side';
+          sliderWrap.classList.toggle('hidden', isSide);
+          galleryPresets.classList.toggle('hidden', isSide);
+          sideWrap.classList.toggle('hidden', !isSide);
+        });
+      });
+
+      // 3. Same-Spot Evolution Scrubber
+      const evoData = [
+        { img: 'images/IMG_5732.jpg', pill: 'Sep 10, 2026 — Before' },
+        { img: 'images/IMG_5793.jpg', pill: 'Sep 22, 2026 — Excavation' },
+        { img: 'images/IMG_5851.jpg', pill: 'Sep 29, 2026 — Retaining Wall' },
+        { img: 'images/IMG_5903.jpg', pill: 'Oct 8, 2026 — Sandstone Paving' },
+        { img: 'images/IMG_6128.jpg', pill: 'Nov 3, 2026 — Completed' }
+      ];
+
+      const evoImg = document.getElementById('evoImg');
+      const evoDatePill = document.getElementById('evoDatePill');
+      const evoRange = document.getElementById('evoRange');
+      const evoStepBtns = document.querySelectorAll('#evoSteps .evo-step-btn');
+      const evoPlayBtn = document.getElementById('evoPlayBtn');
+      let evoTimer = null;
+
+      function setEvoStep(idx) {
+        const step = Math.max(0, Math.min(evoData.length - 1, Number(idx)));
+        evoImg.src = evoData[step].img;
+        evoImg.alt = evoData[step].pill;
+        evoDatePill.textContent = evoData[step].pill;
+        evoRange.value = step;
+        evoStepBtns.forEach((btn, i) => btn.classList.toggle('active', i === step));
+      }
+
+      evoRange.addEventListener('input', (e) => {
+        stopEvoAutoPlay();
+        setEvoStep(e.target.value);
+      });
+
+      evoStepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopEvoAutoPlay();
+          setEvoStep(btn.dataset.step);
+        });
+      });
+
+      function stopEvoAutoPlay() {
+        if (evoTimer) {
+          clearInterval(evoTimer);
+          evoTimer = null;
+          evoPlayBtn.textContent = '▶ Auto-Play';
+        }
+      }
+
+      evoPlayBtn.addEventListener('click', () => {
+        if (evoTimer) {
+          stopEvoAutoPlay();
+          return;
+        }
+        evoPlayBtn.textContent = '❚❚ Pause';
+        evoTimer = setInterval(() => {
+          const next = (Number(evoRange.value) + 1) % evoData.length;
+          setEvoStep(next);
+        }, 1800);
+      });
+
+      // 4. Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.photo-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          lightboxImg.src = tile.dataset.full;
+          lightboxImg.alt = tile.dataset.caption || 'Garden renovation photo';
+          lightboxCaption.textContent = tile.dataset.caption || '';
+          lightbox.classList.remove('hidden');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightboxImg.src = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      // 5. Customizable Testimonial (saved locally)
+      const editBtn = document.getElementById('editQuoteBtn');
+      const editHint = document.getElementById('editHint');
+      const quoteText = document.getElementById('quoteText');
+      const quoteAuthor = document.getElementById('quoteAuthor');
+      const quoteSub = document.getElementById('quoteSub');
+      const STORAGE_KEY = 'garden_renovation_testimonial_v1';
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved) {
+          if (saved.quote) quoteText.textContent = saved.quote;
+          if (saved.author) quoteAuthor.textContent = saved.author;
+          if (saved.sub) quoteSub.textContent = saved.sub;
+        }
+      } catch (_) {}
+
+      let editing = false;
+      editBtn.addEventListener('click', () => {
+        editing = !editing;
+        [quoteText, quoteAuthor, quoteSub].forEach((el) => {
+          el.contentEditable = editing ? 'true' : 'false';
+        });
+        editHint.classList.toggle('hidden', !editing);
+        editBtn.textContent = editing ? 'Done Editing' : 'Customize Text';
+
+        if (!editing) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              quote: quoteText.textContent.trim(),
+              author: quoteAuthor.textContent.trim(),
+              sub: quoteSub.textContent.trim()
+            }));
+          } catch (_) {}
+        } else {
+          quoteText.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

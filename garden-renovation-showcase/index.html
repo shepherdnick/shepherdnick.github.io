@@ -988,6 +988,95 @@
       place-items: center;
     }
 
+    /* Planning & Vision Section */
+    .section-compact {
+      padding: 3.25rem 0;
+    }
+
+    .planning-2d-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .planning-ai-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .plan-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #e9e4da;
+    }
+
+    .planning-ai-grid .plan-media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .plan-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .plan-card:hover .plan-media img {
+      transform: scale(1.03);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .plan-badge-2d {
+      background: rgba(24, 41, 31, 0.84);
+      color: #fff;
+    }
+
+    .plan-badge-ai {
+      background: rgba(179, 84, 58, 0.9);
+      color: #fff;
+    }
+
+    .plan-caption {
+      padding: 0.75rem 0.9rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .plan-caption strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+      margin-bottom: 0.12rem;
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .hero-grid,
@@ -996,7 +1085,8 @@
       }
 
       .pair-tabs,
-      .highlights-grid {
+      .highlights-grid,
+      .planning-ai-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1008,7 +1098,9 @@
 
       .pair-tabs,
       .highlights-grid,
-      .side-by-side {
+      .side-by-side,
+      .planning-2d-grid,
+      .planning-ai-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1054,6 +1146,7 @@
         <span>Garden Renovation</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#planning">Planning</a>
         <a href="#before-after">Before &amp; After</a>
         <a href="#evolution">Build Evolution</a>
         <a href="#timeline">Timeline</a>
@@ -1095,7 +1188,7 @@
 
         <div class="ba-card">
           <div class="ba-slider" id="heroSlider" style="--pos: 52%;">
-            <img src="images/IMG_6127.jpg" alt="Finished garden renovation on Nov 3 with curved brick edging, sleeper steps, fresh turf, and garage bench" />
+            <img src="images/IMG_6245.jpg" alt="Finished garden renovation on Nov 3 with curved brick edging, sleeper steps, fresh turf, and garage bench" />
             <div class="ba-before-wrap">
               <img src="images/IMG_5731.jpg" alt="Original garden on Sep 10 showing uneven grass lawn and loose brick border along garage wall" />
             </div>
@@ -1120,8 +1213,93 @@
       </div>
     </section>
 
+    <!-- Planning & Design Vision -->
+    <section id="planning" class="section section-compact section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Planning &amp; Vision &bull; Jun – Oct 2026</div>
+            <h2 class="section-title">From 2D Plans &amp; AI Concepts to Reality</h2>
+            <p class="section-sub">
+              Before breaking ground—and while refining details mid-build—we mapped out the layout with flat 2D garden plans and AI-generated visual concepts before bringing the real stonework and planting to life.
+            </p>
+          </div>
+        </div>
+
+        <div class="planning-2d-grid">
+          <article class="plan-card photo-tile-trigger" data-full="images/planning/plan_2d_early.jpg" data-caption="2D Garden Plan (June) — Initial top-down layout mapping the house, conservatory, garage, and patio zones">
+            <div class="plan-media">
+              <img src="images/planning/plan_2d_early.jpg" alt="Early 2D top-down garden plan from June" />
+              <span class="plan-badge plan-badge-2d">2D Plan &bull; Jun</span>
+            </div>
+            <div class="plan-caption">
+              <strong>Initial 2D Layout Sketch</strong>
+              Early top-down geometry blocking out lawn, conservatory borders, and seating zones.
+            </div>
+          </article>
+
+          <article class="plan-card photo-tile-trigger" data-full="images/planning/plan_2d_final.jpg" data-caption="2D Garden Plan (September) — Refined layout showing the curved conservatory bed, stepped path, and rear patio">
+            <div class="plan-media">
+              <img src="images/planning/plan_2d_final.jpg" alt="Refined 2D top-down garden plan from September" />
+              <span class="plan-badge plan-badge-2d">2D Plan &bull; Sep</span>
+            </div>
+            <div class="plan-caption">
+              <strong>Refined 2D Masterplan</strong>
+              Updated plan locking in the sweeping conservatory curve, stepped path, and rear patio.
+            </div>
+          </article>
+        </div>
+
+        <div class="planning-ai-grid">
+          <article class="plan-card photo-tile-trigger" data-full="images/planning/ai_bench_corridor.jpg" data-caption="AI Concept — Built-in brick bench along the garage wall facing the curved conservatory bed">
+            <div class="plan-media">
+              <img src="images/planning/ai_bench_corridor.jpg" alt="AI concept render of built-in garage bench and curved path" />
+              <span class="plan-badge plan-badge-ai">AI Concept</span>
+            </div>
+            <div class="plan-caption">
+              <strong>Garage Bench Vision</strong>
+              Exploring integrated brick seating opposite the conservatory curve.
+            </div>
+          </article>
+
+          <article class="plan-card photo-tile-trigger" data-full="images/planning/ai_retaining_bed.jpg" data-caption="AI Concept — Curved brick retaining wall beside the conservatory framed by planted borders">
+            <div class="plan-media">
+              <img src="images/planning/ai_retaining_bed.jpg" alt="AI concept render of curved brick retaining bed beside conservatory" />
+              <span class="plan-badge plan-badge-ai">AI Concept</span>
+            </div>
+            <div class="plan-caption">
+              <strong>Conservatory Curve</strong>
+              Testing how raised brickwork could soften the slope beside the glass.
+            </div>
+          </article>
+
+          <article class="plan-card photo-tile-trigger" data-full="images/planning/ai_stepped_corridor.jpg" data-caption="AI Concept — Stepped lawn corridor connecting the upper terrace to the rear seating area">
+            <div class="plan-media">
+              <img src="images/planning/ai_stepped_corridor.jpg" alt="AI concept render of stepped lawn corridor toward rear patio" />
+              <span class="plan-badge plan-badge-ai">AI Concept</span>
+            </div>
+            <div class="plan-caption">
+              <strong>Stepped Corridor</strong>
+              Visualizing gentle level transitions down toward the back wall.
+            </div>
+          </article>
+
+          <article class="plan-card photo-tile-trigger" data-full="images/planning/ai_circular_patio.jpg" data-caption="AI Concept — Curved brick-edged circular sandstone patio in the rear garden corner">
+            <div class="plan-media">
+              <img src="images/planning/ai_circular_patio.jpg" alt="AI concept render of curved brick and sandstone circular rear patio" />
+              <span class="plan-badge plan-badge-ai">AI Concept</span>
+            </div>
+            <div class="plan-caption">
+              <strong>Circular Rear Patio</strong>
+              Inspiration for the curved brick ring and sandstone bistro corner.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Before & After Comparison Gallery -->
-    <section id="before-after" class="section section-warm">
+    <section id="before-after" class="section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1155,15 +1333,15 @@
           </button>
           <button type="button" class="pair-tab" data-pair="3">
             <div class="pair-tab-num">Angle 04</div>
-            <div class="pair-tab-title">Garage Wall &amp; Bench</div>
-            <div class="pair-tab-sub">Loose pots to live-edge seating</div>
+            <div class="pair-tab-title">Huge new patio</div>
+            <div class="pair-tab-sub">Large flat open space to sit and relax</div>
           </button>
         </div>
 
         <div class="ba-card">
           <div id="gallerySliderWrap">
             <div class="ba-slider" id="gallerySlider" style="--pos: 50%;">
-              <img id="galleryAfterImg" src="images/IMG_6127.jpg" alt="After renovation view" />
+              <img id="galleryAfterImg" src="images/IMG_6245.jpg" alt="After renovation view" />
               <div class="ba-before-wrap">
                 <img id="galleryBeforeImg" src="images/IMG_5731.jpg" alt="Before renovation view" />
               </div>
@@ -1182,7 +1360,7 @@
               <span class="ba-badge ba-badge-before" id="sbsBeforeLabel">Before &bull; Sep 10</span>
             </div>
             <div class="sbs-panel">
-              <img id="sbsAfterImg" src="images/IMG_6127.jpg" alt="After renovation view" />
+              <img id="sbsAfterImg" src="images/IMG_6245.jpg" alt="After renovation view" />
               <span class="ba-badge ba-badge-after" id="sbsAfterLabel">After &bull; Nov 3</span>
             </div>
           </div>
@@ -1202,7 +1380,7 @@
     </section>
 
     <!-- Same-Spot Evolution Scrubber -->
-    <section id="evolution" class="section">
+    <section id="evolution" class="section section-warm">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1275,7 +1453,7 @@
     </section>
 
     <!-- Chronological Timeline -->
-    <section id="timeline" class="section section-warm">
+    <section id="timeline" class="section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1408,8 +1586,8 @@
                 <img src="images/IMG_6125.jpg" alt="Brick planter bench with timber seat and Tree of Life plaque" loading="lazy" />
                 <div class="photo-tile-caption">Bespoke brick &amp; live-edge bench</div>
               </div>
-              <div class="photo-tile" data-full="images/IMG_6122.jpg" data-caption="Nov 3 — Completed circular Indian sandstone patio bordered with slate chippings and bistro seating">
-                <img src="images/IMG_6122.jpg" alt="Completed circular sandstone patio with slate and bistro set" loading="lazy" />
+              <div class="photo-tile" data-full="images/IMG_6249.jpg" data-caption="Nov 3 — Completed circular Indian sandstone patio bordered with slate chippings and bistro seating">
+                <img src="images/IMG_6249.jpg" alt="Completed circular sandstone patio with slate and bistro set" loading="lazy" />
                 <div class="photo-tile-caption">Circular sandstone &amp; slate patio</div>
               </div>
               <div class="photo-tile" data-full="images/IMG_6117_1.jpg" data-caption="Nov 3 — Reverse view from the circular patio looking back along the new lawn toward the house">
@@ -1423,7 +1601,7 @@
     </section>
 
     <!-- Craftsmanship Highlights -->
-    <section id="highlights" class="section">
+    <section id="highlights" class="section section-warm">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1437,14 +1615,14 @@
 
         <div class="highlights-grid">
           <div class="highlight-card">
-            <img src="images/IMG_6128.jpg" alt="Curved brick retaining wall beside conservatory" loading="lazy" />
+            <img src="images/IMG_6246.jpg" alt="Curved brick retaining wall beside conservatory" loading="lazy" />
             <div class="highlight-body">
               <h3>Curved Brick Retaining Walls</h3>
               <p>Smooth soldier-capped curves follow the line of the conservatory, turning an awkward steep bank into a raised planting bed.</p>
             </div>
           </div>
           <div class="highlight-card">
-            <img src="images/IMG_6122.jpg" alt="Circular sandstone patio and slate chippings" loading="lazy" />
+            <img src="images/IMG_6249.jpg" alt="Circular sandstone patio and slate chippings" loading="lazy" />
             <div class="highlight-body">
               <h3>Sandstone &amp; Slate Bistro Zone</h3>
               <p>Multi-toned Indian sandstone slabs paired with crisp grey slate chippings create a bright, low-maintenance seating nook.</p>
@@ -1549,32 +1727,32 @@
       // 2. Before & After Comparison Pairs
       const pairs = [
         {
-          before: 'images/IMG_5731.jpg',
-          after: 'images/IMG_6127.jpg',
+          before: 'images/IMG_5732.jpg',
+          after: 'images/IMG_6246.jpg',
           beforeLabel: 'Before • Sep 10',
           afterLabel: 'After • Nov 3',
           caption: '<strong>Main Lawn &amp; Terrace:</strong> Loose single-brick edging and uneven grass replaced with sweeping curved brickwork, inset sleeper steps, and fresh turf.'
         },
         {
           before: 'images/IMG_5732.jpg',
-          after: 'images/IMG_6128.jpg',
+          after: 'images/IMG_6246.jpg',
           beforeLabel: 'Before • Sep 10',
           afterLabel: 'After • Nov 3',
           caption: '<strong>Conservatory Corridor:</strong> Plain sloped grass beside the conservatory transformed into a tiered brick retaining bed, three sleeper steps, and a clear path to the rear patio.'
         },
         {
           before: 'images/IMG_5740.jpg',
-          after: 'images/IMG_6122.jpg',
+          after: 'images/IMG_6249.jpg',
           beforeLabel: 'Before • Sep 10',
           afterLabel: 'After • Nov 3',
           caption: '<strong>Rear Circular Patio:</strong> An empty corner storing brick pallets became a circular Indian sandstone patio edged with brick and slate chippings.'
         },
         {
-          before: 'images/IMG_5731.jpg',
-          after: 'images/IMG_6125.jpg',
-          beforeLabel: 'Before • Sep 10',
-          afterLabel: 'After • Nov 3',
-          caption: '<strong>Garage Wall &amp; Bench:</strong> Potted plants along loose bricks evolved into a double-skinned brick planter bench with a live-edge timber slab and Tree of Life plaque.'
+          before: 'images/IMG_6013.jpg',
+          after: 'images/IMG_6250.jpg',
+          beforeLabel: 'Before • Oct 20',
+          afterLabel: 'After • Nov 5',
+          caption: '<strong>Main patio area</strong> A huge new large, flat space for entertaining, level with the raised lawn, perfect for BBQ and dining tables.'
         }
       ];
 
@@ -1628,7 +1806,7 @@
         { img: 'images/IMG_5793.jpg', pill: 'Sep 22, 2026 — Excavation' },
         { img: 'images/IMG_5851.jpg', pill: 'Sep 29, 2026 — Retaining Wall' },
         { img: 'images/IMG_5903.jpg', pill: 'Oct 8, 2026 — Sandstone Paving' },
-        { img: 'images/IMG_6128.jpg', pill: 'Nov 3, 2026 — Completed' }
+        { img: 'images/IMG_6246.jpg', pill: 'Nov 3, 2026 — Completed' }
       ];
 
       const evoImg = document.getElementById('evoImg');
@@ -1685,7 +1863,7 @@
       const lightboxCaption = document.getElementById('lightboxCaption');
       const lightboxClose = document.getElementById('lightboxClose');
 
-      document.querySelectorAll('.photo-tile').forEach((tile) => {
+      document.querySelectorAll('.photo-tile, .photo-tile-trigger').forEach((tile) => {
         tile.addEventListener('click', () => {
           lightboxImg.src = tile.dataset.full;
           lightboxImg.alt = tile.dataset.caption || 'Garden renovation photo';

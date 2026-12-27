@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canadian Rockies Itinerary</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --code-foreground: #334155;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1e40af;
+      --success: #16a34a;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+      --chart-5: #db2777;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --code-foreground: #cbd5e1;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e3a8a;
+      --secondary-foreground: #dbeafe;
+      --success: #4ade80;
+      --chart-1: #3b82f6;
+      --chart-2: #14b8a6;
+      --chart-3: #8b5cf6;
+      --chart-4: #f97316;
+      --chart-5: #ec4899;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.45;
+    }
+    .container { max-width: 1024px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .header { padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .badge { font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted-foreground); display: inline-flex; align-items: center; gap: 6px; }
+    .badge-accent { background: var(--secondary); color: var(--secondary-foreground); font-weight: 500; }
+    h1 { margin: 0; font-size: 22px; font-weight: 650; }
+    .subtitle { margin: 4px 0 0; font-size: 14px; color: var(--muted-foreground); }
+    .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; max-width: 100%; }
+    .tab-btn { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 7px; border: none; background: transparent; color: var(--muted-foreground); cursor: pointer; white-space: nowrap; }
+    .tab-btn[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted-foreground); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .pill-btn[aria-pressed="true"] { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--primary); }
+    .cat-circle { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; color: #fff; flex-shrink: 0; }
+    .cat-circle.lg { width: 26px; height: 26px; }
+    .cat-circle svg { width: 13px; height: 13px; }
+    .day-head { padding: 12px 16px; background: var(--content); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .day-tag { font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); }
+    .booking-row { width: 100%; text-align: left; padding: 12px 16px; background: transparent; border: none; border-top: 1px solid var(--border); color: inherit; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .booking-row:first-child { border-top: none; }
+    .booking-row:hover { background: var(--content); }
+    .time { width: 112px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--muted-foreground); flex-shrink: 0; }
+    .booking-main { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 180px; }
+    .booking-title { font-size: 14px; font-weight: 550; }
+    .booking-loc { font-size: 12px; color: var(--muted-foreground); }
+    .booking-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+    .cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 1px; background: var(--border); }
+    .cal-cell { background: var(--card); padding: 12px; min-height: 170px; display: flex; flex-direction: column; gap: 8px; }
+    .cal-item { width: 100%; text-align: left; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--content); color: inherit; cursor: pointer; }
+    .cal-item:hover { border-color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-foreground); background: var(--content); border-bottom: 1px solid var(--border); }
+    td { padding: 11px 14px; border-top: 1px solid var(--border); }
+    tr.booking-tr { cursor: pointer; }
+    tr.booking-tr:hover { background: var(--content); }
+    .map-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .map-grid { grid-template-columns: 2fr 1fr; } }
+    .legs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; padding: 0 16px 16px; }
+    .leg-card { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--content); font-size: 12px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 14px; max-width: 440px; width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 12px; }
+    .modal dt { color: var(--muted-foreground); }
+    .modal dd { margin: 2px 0 0; font-weight: 600; }
+    .btn-primary { font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: none; background: var(--primary); color: var(--primary-foreground); cursor: pointer; }
+    .footer { font-size: 12px; color: var(--muted-foreground); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card header">
+      <div>
+        <div class="badges">
+          <span class="badge badge-accent">Private Itinerary</span>
+          <span class="badge">🔒 No third-party tracking or sharing</span>
+        </div>
+        <h1 id="trip-title">Loading itinerary…</h1>
+        <p class="subtitle" id="trip-subtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="theme-toggle" class="pill-btn" type="button">🌙 Dark mode</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" data-view="timeline" aria-selected="true">Timeline</button>
+        <button class="tab-btn" role="tab" data-view="calendar" aria-selected="false">Calendar</button>
+        <button class="tab-btn" role="tab" data-view="bookings" aria-selected="false">Bookings Table</button>
+        <button class="tab-btn" role="tab" data-view="map" aria-selected="false">Route Map</button>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <main id="view-container"></main>
+
+    <footer class="footer">
+      <span>Click any booking to inspect confirmation code, owner, and notes.</span>
+      <span>Powered by your local <code class="mono">itinerary.json</code> file.</span>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div id="modal-badge" style="margin-bottom:6px;"></div>
+          <h2 id="modal-title" style="margin:0;font-size:18px;"></h2>
+          <div id="modal-sub" style="font-size:12px;color:var(--muted-foreground);margin-top:2px;"></div>
+        </div>
+        <button id="modal-close" class="pill-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <dl id="modal-details"></dl>
+      <p id="modal-notes" style="margin:0;font-size:14px;"></p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button id="modal-done" class="btn-primary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = {
+      all: { label: 'All', color: 'var(--primary)', icon: '' },
+      flight: { label: 'Flights', color: 'var(--chart-1)', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>' },
+      drive: { label: 'Driving', color: 'var(--chart-2)', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l-1-5 2-5h10l2 5-1 5"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>' },
+      stay: { label: 'Stays', color: 'var(--chart-3)', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 15h18"/><path d="M6 10V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3"/></svg>' },
+      ski: { label: 'Skiing', color: 'var(--chart-4)', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>' },
+      sightseeing: { label: 'Sightseeing', color: 'var(--chart-5)', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>' },
+    };
+
+    let DATA = { title: '', subtitle: '', days: [], stops: [], legs: [], bookings: [] };
+    let activeView = 'timeline';
+    let activeCategory = 'all';
+    let activeStopId = 'banff';
+
+    function catCircle(key, cls = '') {
+      const cat = CATEGORIES[key];
+      if (!cat || !cat.icon) return '';
+      return `<span class="cat-circle ${cls}" style="background:${cat.color}" title="${cat.label}">${cat.icon}</span>`;
+    }
+
+    function renderFilters() {
+      const el = document.getElementById('filters');
+      el.innerHTML = Object.entries(CATEGORIES).map(([key, cat]) => `
+        <button class="pill-btn" data-cat="${key}" aria-pressed="${activeCategory === key}">
+          ${key !== 'all' ? catCircle(key) : ''}${cat.label}
+        </button>
+      `).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderFilters(); renderView(); });
+      });
+    }
+
+    function filteredBookings() {
+      return activeCategory === 'all' ? DATA.bookings : DATA.bookings.filter(b => b.category === activeCategory);
+    }
+
+    function renderTimeline(items) {
+      return `<div style="display:flex;flex-direction:column;gap:14px;">` + DATA.days.map(day => {
+        const dayItems = items.filter(b => b.day === day.date);
+        if (!dayItems.length && activeCategory !== 'all') return '';
+        return `
+          <section class="card">
+            <div class="day-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="day-tag">${day.short}</span>
+                <strong style="font-size:14px;">${day.title}</strong>
+              </div>
+              <span style="font-size:12px;color:var(--muted-foreground);">${day.region}</span>
+            </div>
+            <div>
+              ${dayItems.length ? dayItems.map(b => `
+                <button data-id="${b.id}" class="booking-row booking-item">
+                  <span class="time">${b.time}</span>
+                  <div class="booking-main">
+                    ${catCircle(b.category, 'lg')}
+                    <div>
+                      <div class="booking-title">${b.title}</div>
+                      <div class="booking-loc">${b.location}</div>
+                    </div>
+                  </div>
+                  <div class="booking-meta">
+                    <span class="badge">${b.owner}</span>
+                    <span class="mono">${b.ref}</span>
+                  </div>
+                </button>
+              `).join('') : `<div style="padding:14px 16px;font-size:12px;color:var(--muted-foreground);">No bookings match this filter.</div>`}
+            </div>
+          </section>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function renderCalendar(items) {
+      return `
+        <div class="card">
+          <div class="day-head">
+            <strong style="font-size:14px;">Trip Week Calendar</strong>
+            <span style="font-size:12px;color:var(--muted-foreground);">${DATA.days.length} days</span>
+          </div>
+          <div class="cal-grid">
+            ${DATA.days.map(day => {
+              const dayItems = items.filter(b => b.day === day.date);
+              return `
+                <div class="cal-cell">
+                  <div style="padding-bottom:6px;border-bottom:1px solid var(--border);">
+                    <div style="font-size:12px;font-weight:600;">${day.short}</div>
+                    <div style="font-size:12px;color:var(--muted-foreground);">${day.region.split('→').pop().trim()}</div>
+                  </div>
+                  ${dayItems.map(b => `
+                    <button data-id="${b.id}" class="cal-item booking-item">
+                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                        ${catCircle(b.category)}
+                        <span class="mono" style="font-size:11px;color:var(--muted-foreground);">${b.time.split('–')[0].trim()}</span>
+                      </div>
+                      <div style="font-size:12px;font-weight:550;">${b.title}</div>
+                    </button>
+                  `).join('') || `<div style="font-size:12px;color:var(--muted-foreground);font-style:italic;">No items</div>`}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBookingsTable(items) {
+      return `
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date / Time</th><th>Booking</th><th>Category</th><th>Booked By</th><th>Ref</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${items.map(b => {
+                const cat = CATEGORIES[b.category];
+                const day = DATA.days.find(d => d.date === b.day);
+                return `
+                  <tr data-id="${b.id}" class="booking-tr booking-item">
+                    <td class="mono" style="font-size:12px;white-space:nowrap;"><div>${day ? day.short : b.day}</div><div style="color:var(--muted-foreground);">${b.time}</div></td>
+                    <td><div style="font-weight:550;">${b.title}</div><div style="font-size:12px;color:var(--muted-foreground);">${b.location}</div></td>
+                    <td style="white-space:nowrap;"><span style="display:inline-flex;align-items:center;gap:6px;">${catCircle(b.category)}${cat.label}</span></td>
+                    <td style="white-space:nowrap;color:var(--muted-foreground);">${b.owner}</td>
+                    <td class="mono" style="white-space:nowrap;font-size:12px;">${b.ref}</td>
+                    <td style="white-space:nowrap;"><span class="badge" style="color:${b.status === 'Confirmed' ? 'var(--success)' : 'var(--muted-foreground)'}">${b.status}</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderRouteMap() {
+      const W = 720, H = 390, PAD = 48;
+      const lats = DATA.stops.map(s => s.lat);
+      const lons = DATA.stops.map(s => s.lon);
+      const minLat = Math.min(...lats) - 0.18, maxLat = Math.max(...lats) + 0.18;
+      const minLon = Math.min(...lons) - 0.45, maxLon = Math.max(...lons) + 0.35;
+      const proj = (lat, lon) => ({
+        x: PAD + ((lon - minLon) / (maxLon - minLon)) * (W - PAD * 2),
+        y: H - PAD - ((lat - minLat) / (maxLat - minLat)) * (H - PAD * 2),
+      });
+      const pts = Object.fromEntries(DATA.stops.map(s => [s.id, proj(s.lat, s.lon)]));
+      const outbound = ['calgary', 'banff', 'lakelouise', 'parkway', 'jasper'].filter(id => pts[id]).map(id => `${pts[id].x.toFixed(1)},${pts[id].y.toFixed(1)}`).join(' ');
+      const returnLeg = ['jasper', 'parkway', 'lakelouise', 'canmore', 'calgary'].filter(id => pts[id]).map(id => `${pts[id].x.toFixed(1)},${pts[id].y.toFixed(1)}`).join(' ');
+      const selected = DATA.stops.find(s => s.id === activeStopId) || DATA.stops[0];
+      const stopBookings = selected.bookings.map(id => DATA.bookings.find(b => b.id === id)).filter(Boolean);
+
+      return `
+        <div class="map-grid">
+          <div class="card">
+            <div class="day-head">
+              <strong style="font-size:14px;">Canadian Rockies Driving Loop (~849 km)</strong>
+              <div style="display:flex;gap:12px;font-size:12px;color:var(--muted-foreground);">
+                <span><span style="display:inline-block;width:16px;height:2px;background:var(--primary);vertical-align:middle;margin-right:4px;"></span>Outbound</span>
+                <span><span style="display:inline-block;width:16px;border-top:2px dashed var(--chart-2);vertical-align:middle;margin-right:4px;"></span>Return</span>
+              </div>
+            </div>
+            <div style="padding:12px;overflow-x:auto;">
+              <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;min-width:420px;user-select:none;" role="img" aria-label="Route map">
+                <defs>
+                  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                    <path d="M 36 0 L 0 0 0 36" fill="none" stroke="var(--border)" stroke-width="0.6" opacity="0.55" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="var(--content)" />
+                <rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="url(#grid)" />
+                <path d="M 40 330 L 110 250 L 160 295 L 220 220 L 290 310 L 340 270 L 400 330 Z" fill="var(--border)" opacity="0.22" />
+                <text x="64" y="348" font-size="11" fill="var(--muted-foreground)" opacity="0.7">Rocky Mountains (AB)</text>
+                <text x="${W - 88}" y="38" font-size="11" fill="var(--muted-foreground)" opacity="0.7">↑ North</text>
+                <polyline points="${returnLeg}" fill="none" stroke="var(--chart-2)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round" opacity="0.85" />
+                <polyline points="${outbound}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round" />
+                ${DATA.stops.map(s => {
+                  const p = pts[s.id];
+                  const isSel = s.id === activeStopId;
+                  const dx = s.labelPos === 'left' ? -14 : (s.labelPos === 'right' ? 14 : 0);
+                  const dy = s.labelPos === 'bottom' ? 22 : 4;
+                  const anchor = s.labelPos === 'left' ? 'end' : (s.labelPos === 'right' ? 'start' : 'middle');
+                  return `
+                    <g class="stop-node" data-stop="${s.id}" style="cursor:pointer;">
+                      ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="15" fill="${s.color}" opacity="0.22" />` : ''}
+                      <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7}" fill="${s.color}" stroke="var(--card)" stroke-width="2.5" />
+                      <text x="${p.x + dx}" y="${p.y + dy}" text-anchor="${anchor}" font-size="12" font-weight="${isSel ? '700' : '600'}" fill="var(--foreground)">${s.name}</text>
+                    </g>
+                  `;
+                }).join('')}
+              </svg>
+            </div>
+            <div class="legs-grid">
+              ${DATA.legs.map(leg => `
+                <div class="leg-card">
+                  <div style="font-weight:600;">${leg.from.split(' ')[0]} → ${leg.to.split(' ')[0]}</div>
+                  <div class="mono" style="color:var(--muted-foreground);">${leg.dist} · ${leg.time}</div>
+                  <div style="color:var(--muted-foreground);">${leg.day}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <aside class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <span class="badge"><span style="width:8px;height:8px;border-radius:999px;background:${selected.color};display:inline-block;"></span>${selected.day}</span>
+              <h3 style="margin:8px 0 2px;font-size:16px;">${selected.name}</h3>
+              <div style="font-size:12px;color:var(--muted-foreground);">${selected.sub}</div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;flex:1;">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted-foreground);">Bookings at this stop</div>
+              ${stopBookings.map(b => {
+                const cat = CATEGORIES[b.category];
+                return `
+                  <button data-id="${b.id}" class="cal-item booking-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;">
+                      <span style="display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground);">${catCircle(b.category)}${cat.label}</span>
+                      <span class="mono" style="color:var(--muted-foreground);">${b.ref}</span>
+                    </div>
+                    <div style="font-size:12px;font-weight:600;">${b.title}</div>
+                    <div style="font-size:12px;color:var(--muted-foreground);">${b.time} · ${b.owner}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const container = document.getElementById('view-container');
+      const items = filteredBookings();
+      if (activeView === 'timeline') container.innerHTML = renderTimeline(items);
+      else if (activeView === 'calendar') container.innerHTML = renderCalendar(items);
+      else if (activeView === 'map') container.innerHTML = renderRouteMap();
+      else container.innerHTML = renderBookingsTable(items);
+
+      container.querySelectorAll('.booking-item').forEach(el => el.addEventListener('click', () => openModal(el.dataset.id)));
+      container.querySelectorAll('.stop-node').forEach(el => el.addEventListener('click', () => { activeStopId = el.dataset.stop; renderView(); }));
+    }
+
+    function openModal(id) {
+      const b = DATA.bookings.find(x => x.id === id);
+      if (!b) return;
+      const cat = CATEGORIES[b.category];
+      const day = DATA.days.find(d => d.date === b.day);
+      document.getElementById('modal-badge').innerHTML = `<span class="badge">${catCircle(b.category)}${cat.label}</span>`;
+      document.getElementById('modal-title').textContent = b.title;
+      document.getElementById('modal-sub').textContent = b.location;
+      document.getElementById('modal-details').innerHTML = `
+        <div><dt>Date</dt><dd>${day ? day.short : b.day}</dd></div>
+        <div><dt>Time</dt><dd class="mono">${b.time}</dd></div>
+        <div><dt>Booked by</dt><dd>${b.owner}</dd></div>
+        <div><dt>Confirmation</dt><dd class="mono">${b.ref}</dd></div>
+      `;
+      document.getElementById('modal-notes').textContent = b.notes;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeView = btn.dataset.view;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn));
+        renderView();
+      });
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-done').addEventListener('click', closeModal);
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ Light mode' : '🌙 Dark mode';
+    });
+
+    fetch('itinerary.json')
+      .then(r => r.json())
+      .then(json => {
+        DATA = json;
+        document.getElementById('trip-title').textContent = DATA.title;
+        document.getElementById('trip-subtitle').textContent = DATA.subtitle;
+        renderFilters();
+        renderView();
+      })
+      .catch(err => {
+        document.getElementById('trip-title').textContent = 'Could not load itinerary.json';
+        document.getElementById('trip-subtitle').textContent = 'Serve this folder over HTTP (not file://) so the browser can fetch itinerary.json.';
+      });
+  </script>
+</body>
+</html>

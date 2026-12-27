@@ -1,0 +1,44 @@
+{
+  "title": "Canadian Rockies Driving & Ski Tour",
+  "subtitle": "Tue 23 Feb – Mon 1 Mar 2027 · Calgary → Banff → Lake Louise → Jasper → Canmore → Calgary",
+  "days": [
+    { "date": "2027-02-23", "short": "Tue 23 Feb", "title": "Arrival in Calgary & Drive to Banff", "region": "Calgary → Banff (128 km)" },
+    { "date": "2027-02-24", "short": "Wed 24 Feb", "title": "Banff Sunshine Village Ski Day", "region": "Banff National Park" },
+    { "date": "2027-02-25", "short": "Thu 25 Feb", "title": "Lake Louise Sightseeing & Skiing", "region": "Banff → Lake Louise (58 km)" },
+    { "date": "2027-02-26", "short": "Fri 26 Feb", "title": "Icefields Parkway Scenic Drive", "region": "Lake Louise → Jasper (233 km)" },
+    { "date": "2027-02-27", "short": "Sat 27 Feb", "title": "Marmot Basin Ski Day", "region": "Jasper National Park" },
+    { "date": "2027-02-28", "short": "Sun 28 Feb", "title": "Maligne Canyon Ice Walk & Southbound Drive", "region": "Jasper → Canmore (312 km)" },
+    { "date": "2027-03-01", "short": "Mon 1 Mar", "title": "Canmore Morning & Return Flight", "region": "Canmore → Calgary YYC (118 km)" }
+  ],
+  "stops": [
+    { "id": "calgary", "name": "Calgary (YYC)", "sub": "Arrival & Departure", "lat": 51.0447, "lon": -114.0719, "day": "Day 1 & 7", "bookings": ["b1", "b2", "b13", "b14"], "color": "var(--chart-1)", "labelPos": "left" },
+    { "id": "canmore", "name": "Canmore", "sub": "Overnight return stop", "lat": 51.0890, "lon": -115.3592, "day": "Day 6–7", "bookings": ["b12"], "color": "var(--chart-2)", "labelPos": "bottom" },
+    { "id": "banff", "name": "Banff & Sunshine", "sub": "2 nights · Ski + Hot Springs", "lat": 51.1784, "lon": -115.5708, "day": "Day 1–2", "bookings": ["b3", "b4", "b5"], "color": "var(--chart-4)", "labelPos": "left" },
+    { "id": "lakelouise", "name": "Lake Louise", "sub": "Frozen lake & ski day", "lat": 51.4254, "lon": -116.1773, "day": "Day 3", "bookings": ["b6", "b7"], "color": "var(--chart-5)", "labelPos": "left" },
+    { "id": "parkway", "name": "Icefields Parkway", "sub": "Bow Lake & Peyto Lake", "lat": 51.72, "lon": -116.52, "day": "Day 4", "bookings": ["b8"], "color": "var(--chart-2)", "labelPos": "right" },
+    { "id": "jasper", "name": "Jasper & Marmot Basin", "sub": "2 nights · Ski + Ice Walk", "lat": 52.8737, "lon": -118.0814, "day": "Day 4–6", "bookings": ["b9", "b10", "b11"], "color": "var(--chart-3)", "labelPos": "right" }
+  ],
+  "legs": [
+    { "from": "Calgary (YYC)", "to": "Banff", "dist": "128 km", "time": "1h 30m", "road": "Trans-Canada Hwy 1", "day": "Tue 23 Feb" },
+    { "from": "Banff", "to": "Lake Louise", "dist": "58 km", "time": "45m", "road": "Hwy 1 / Bow Valley Pkwy", "day": "Thu 25 Feb" },
+    { "from": "Lake Louise", "to": "Jasper (via Icefields Pkwy)", "dist": "233 km", "time": "3h 30m+", "road": "Hwy 93 N", "day": "Fri 26 Feb" },
+    { "from": "Jasper", "to": "Canmore", "dist": "312 km", "time": "4h 00m", "road": "Hwy 93 S", "day": "Sun 28 Feb" },
+    { "from": "Canmore", "to": "Calgary (YYC)", "dist": "118 km", "time": "1h 20m", "road": "Trans-Canada Hwy 1", "day": "Mon 1 Mar" }
+  ],
+  "bookings": [
+    { "id": "b1", "day": "2027-02-23", "time": "10:30 – 14:10", "category": "flight", "title": "Outbound Flight to Calgary (YYC)", "location": "London Heathrow → Calgary Intl (YYC)", "owner": "You", "ref": "AC-851-MOCK", "status": "Confirmed", "notes": "Check-in opens 24h before departure. Ski bag allowance included on ticket." },
+    { "id": "b2", "day": "2027-02-23", "time": "15:30", "category": "drive", "title": "Rental AWD SUV Pick-up", "location": "Calgary Airport (YYC) Rental Centre", "owner": "Co-traveler", "ref": "CAR-44092", "status": "Confirmed", "notes": "Winter tires & ski rack requested. 1h 30m drive west on Trans-Canada Hwy 1 to Banff." },
+    { "id": "b3", "day": "2027-02-23", "time": "17:30", "category": "stay", "title": "Check-in: Banff Mountain Lodge (2 nights)", "location": "Banff Avenue, Banff, AB", "owner": "Co-traveler", "ref": "BNF-2027-19", "status": "Confirmed", "notes": "Underground heated parking included. Check-out Thu 25 Feb at 10:00." },
+    { "id": "b4", "day": "2027-02-24", "time": "09:00 – 15:30", "category": "ski", "title": "Banff Sunshine Village Lift Passes", "location": "1 Sunshine Access Rd, Banff", "owner": "You", "ref": "SKI-SUN-772", "status": "Confirmed", "notes": "Gondola starts 08:30. Great high-alpine terrain on Goat's Eye and Lookout Mountain." },
+    { "id": "b5", "day": "2027-02-24", "time": "17:00 – 19:00", "category": "sightseeing", "title": "Banff Upper Hot Springs", "location": "1 Mountain Ave, Banff", "owner": "Co-traveler", "ref": "Walk-in", "status": "Planned", "notes": "No advance booking required; great way to recover after first ski day." },
+    { "id": "b6", "day": "2027-02-25", "time": "08:30 – 11:00", "category": "sightseeing", "title": "Lake Louise Frozen Lake & Viewpoint", "location": "Lake Louise Shoreline", "owner": "Co-traveler", "ref": "Parks Pass", "status": "Planned", "notes": "Park early before lots fill. Walk out across the frozen lake toward Victoria Glacier." },
+    { "id": "b7", "day": "2027-02-25", "time": "11:30 – 16:00", "category": "ski", "title": "Lake Louise Ski Resort (Half-day)", "location": "1 Whitehorn Rd, Lake Louise", "owner": "You", "ref": "SKI-LL-318", "status": "Confirmed", "notes": "Views of the lake from the top of the Summit Platter." },
+    { "id": "b8", "day": "2027-02-26", "time": "09:00 – 15:00", "category": "drive", "title": "Icefields Parkway Scenic Drive", "location": "Hwy 93 N · Bow Lake → Peyto Lake → Jasper", "owner": "Co-traveler", "ref": "Scenic Route", "status": "Planned", "notes": "Check 511 Alberta road conditions & fuel up in Lake Louise (no services on most of the parkway in winter)." },
+    { "id": "b9", "day": "2027-02-26", "time": "16:30", "category": "stay", "title": "Check-in: Jasper Timber Cabin (2 nights)", "location": "Jasper, AB", "owner": "Co-traveler", "ref": "JSP-9941", "status": "Confirmed", "notes": "Dark-sky preserve area—bring warm layers for stargazing." },
+    { "id": "b10", "day": "2027-02-27", "time": "09:00 – 16:00", "category": "ski", "title": "Marmot Basin Ski Day", "location": "1 Marmot Rd, Jasper", "owner": "Co-traveler", "ref": "SKI-MB-504", "status": "Confirmed", "notes": "Quieter slopes than Banff with wide-open alpine bowls." },
+    { "id": "b11", "day": "2027-02-28", "time": "09:30 – 12:30", "category": "sightseeing", "title": "Guided Maligne Canyon Ice Walk", "location": "Maligne Canyon Trailhead, Jasper", "owner": "Co-traveler", "ref": "ICE-882", "status": "Confirmed", "notes": "Ice cleats and helmets provided by the guide. Dress in windproof layers." },
+    { "id": "b12", "day": "2027-02-28", "time": "13:30 – 17:30", "category": "drive", "title": "Drive South to Canmore", "location": "Jasper → Canmore (Hwy 93 S)", "owner": "Co-traveler", "ref": "Scenic Route", "status": "Planned", "notes": "Overnight stop close to Calgary for an easy morning before the flight." },
+    { "id": "b13", "day": "2027-03-01", "time": "14:00", "category": "drive", "title": "Return Rental SUV", "location": "Calgary Airport (YYC)", "owner": "Co-traveler", "ref": "CAR-44092", "status": "Confirmed", "notes": "Allow ~1h 20m from Canmore plus refuel near YYC." },
+    { "id": "b14", "day": "2027-03-01", "time": "17:45", "category": "flight", "title": "Return Flight from Calgary (YYC)", "location": "Calgary Intl (YYC) → Home", "owner": "You", "ref": "AC-850-MOCK", "status": "Confirmed", "notes": "Drop ski bags at oversized luggage counter after check-in." }
+  ]
+}
